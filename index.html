@@ -317,9 +317,14 @@ article+article { margin-top:22px; padding-top:20px; border-top:1px solid #25253
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
 
 :host {--edge:calc(10px + var(--safe));--room:var(--screen,100dvh)}
-#dock {width:calc(100% - 24px);gap:7px;margin-bottom:var(--edge)}
+/* Reserve browsing space above the whole assistant, including the composer. */
+#dock {
+  width:calc(100% - 24px);gap:7px;margin-bottom:var(--edge);
+  max-height:max(172px,calc(var(--room) * .55 - var(--edge)));
+}
+#bar,#context {flex-shrink:0}
 #veil {
-  --fade:clamp(64px,13dvh,115px);
+  --fade:clamp(22px,calc(var(--room) * .06),54px);
   background:linear-gradient(to bottom,transparent,#ffffff54 calc(var(--fade)*.5),#ffffffed var(--fade),#fffffff2 73%,#edf5ffd4);
   backdrop-filter:none;-webkit-backdrop-filter:none;mask-image:none;
 }
@@ -337,7 +342,7 @@ article+article { margin-top:22px; padding-top:20px; border-top:1px solid #25253
 #prompt {font-size:16px;max-height:min(96px,var(--room) * .18);padding-inline:6px}
 .logo {width:27px;height:27px}
 #bar button {width:38px;height:38px}
-#chat {max-height:min(calc(var(--room) * .64),calc(var(--room) - var(--edge) - 156px));padding:6px 3px 4px}
+#chat {min-height:0;max-height:none;padding:6px 3px 4px}
 #chat header {margin:0 0 4px;gap:0}
 #chat header span {font-size:11px;padding-left:3px}
 #history {padding:0 4px 5px;overflow-anchor:none}
@@ -361,9 +366,15 @@ article+article { margin-top:22px; padding-top:20px; border-top:1px solid #25253
 @media (prefers-reduced-transparency:reduce),(forced-colors:active){
   #veil,#bar {background:Canvas}
 }
+@media(max-height:740px){
+  #chat {padding-block:0}
+  #history {padding-bottom:1px}
+  .row {min-height:50px;padding-block:5px}
+  .answer {line-height:1.55}
+  .results,.actions {margin-top:5px}
+}
 @media(max-height:480px){
   #dock {gap:3px}
-  #chat {max-height:calc(var(--room) - var(--edge) - 115px)}
   #chat header button {height:28px}
   #prompt {max-height:50px}
 }
